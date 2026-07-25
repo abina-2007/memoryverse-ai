@@ -46,9 +46,3 @@ memoryverse-ai/
 ```
 
 ---
-
-## 🚦 Quick Start (Running Locally)
-
-1. Clone or download this repository.
-2. Open `index.html` directly in any web browser (Google Chrome, Edge, Safari, Firefox).
-3. Experience all 5 modules immediately with pre-loaded demo records or upload your own files!
