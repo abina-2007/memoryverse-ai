@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryVerse AI '26 | AI Digital Identity System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">🧠</div>
+                <div class="brand-text">
+                    <h2>MemoryVerse AI</h2>
+                    <span class="badge">Hackathon '26</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <span class="icon">📊</span> Overview
+                </button>
+                <button class="nav-item" data-tab="ingestion">
+                    <span class="icon">📥</span> Data Ingestion
+                </button>
+                <button class="nav-item" data-tab="categorization">
+                    <span class="icon">🏷️</span> Categories
+                </button>
+                <button class="nav-item" data-tab="relationships">
+                    <span class="icon">🕸️</span> Relationship Engine
+                </button>
+                <button class="nav-item" data-tab="timeline">
+                    <span class="icon">⏳</span> Journey Timeline
+                </button>
+                <button class="nav-item" data-tab="retrieval">
+                    <span class="icon">🔍</span> Smart Retrieval
+                </button>
+            </nav>
+
+            <div class="ai-status-card" onclick="openApiKeyModal()">
+                <div class="ai-status-indicator" id="ai-status-dot"></div>
+                <div class="ai-status-info">
+                    <h4 id="ai-status-title">Gemini AI (Free)</h4>
+                    <p id="ai-status-sub">Click to configure API key</p>
+                </div>
+            </div>
+
+            <div class="user-profile-card">
+                <div class="avatar">Alex</div>
+                <div class="user-info">
+                    <h4>Alex Rivera</h4>
+                    <p>Computer Science Student</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="page-title">Digital Identity Dashboard</h1>
+                    <p id="page-subtitle">Unified knowledge repository and AI journey map</p>
+                </div>
+                <div class="quick-stats">
+                    <div class="stat-pill">
+                        <span class="stat-num" id="stat-total">10</span>
+                        <span class="stat-label">Total Documents</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-num" id="stat-skills">9</span>
+                        <span class="stat-label">Verified Skills</span>
+                    </div>
+                    <div class="stat-pill accent">
+                        <span class="stat-num" id="stat-connections">18</span>
+                        <span class="stat-label">AI Connections</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- TAB 1: OVERVIEW DASHBOARD -->
+            <section id="tab-dashboard" class="tab-page active">
+                <div class="hero-banner">
+                    <div class="hero-text">
+                        <h2>Welcome to your MemoryVerse Repository</h2>
+                        <p>Powered by <strong>Google Gemini AI (Free Tier)</strong>. All your scattered certificates, resumes, reports, and internships transformed into an intelligent digital identity.</p>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn primary" onclick="switchTab('ingestion')">+ Upload Document</button>
+                        <button class="btn secondary" onclick="openApiKeyModal()">🔑 Add Gemini API Key</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card summary-card">
+                        <h3>📁 Ingestion Taxonomy Summary</h3>
+                        <div class="category-breakdown" id="category-summary-list"></div>
+                    </div>
+
+                    <div class="card recent-activity">
+                        <h3>⏱️ Journey Growth Preview</h3>
+                        <div class="activity-timeline" id="recent-timeline-preview"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: DATA INGESTION MODULE -->
+            <section id="tab-ingestion" class="tab-page">
+                <div class="module-header">
+                    <h2>Module 1: AI Data Ingestion</h2>
+                    <p>Upload academic & professional documents. Free Gemini AI extracts text, dates, skills, and meta-tags live.</p>
+                </div>
+
+                <div class="upload-zone" id="drop-zone">
+                    <div class="upload-icon">📄</div>
+                    <h3>Drag & Drop Documents Here</h3>
+                    <p>Supports Certificates, Resumes, Project Reports, Internship Letters & Links (PDF, TXT, DOCX, Images)</p>
+                    <input type="file" id="file-input" multiple accept=".pdf,.png,.jpg,.jpeg,.txt,.docx" hidden>
+                    <button class="btn primary" onclick="document.getElementById('file-input').click()">Browse Files</button>
+                    <div id="upload-spinner" class="spinner-box" hidden>
+                        <div class="spinner"></div>
+                        <span id="spinner-text">Gemini AI analyzing & extracting document data...</span>
+                    </div>
+                </div>
+
+                <div class="ingested-files-section">
+                    <h3>Uploaded & Processed Documents</h3>
+                    <div class="file-grid" id="file-grid"></div>
+                </div>
+            </section>
+
+            <!-- TAB 3: INTELLIGENT CATEGORIZATION MODULE -->
+            <section id="tab-categorization" class="tab-page">
+                <div class="module-header">
+                    <h2>Module 2: Intelligent Categorization</h2>
+                    <p>Automatic classification into 6 structured knowledge domain buckets by Gemini AI.</p>
+                </div>
+
+                <div class="category-filter-tabs" id="cat-filter-buttons">
+                    <button class="cat-tab active" data-cat="all">All</button>
+                    <button class="cat-tab" data-cat="Projects">🛠️ Projects</button>
+                    <button class="cat-tab" data-cat="Skills">⚡ Skills</button>
+                    <button class="cat-tab" data-cat="Certifications">📜 Certifications</button>
+                    <button class="cat-tab" data-cat="Internships">💼 Internships</button>
+                    <button class="cat-tab" data-cat="Achievements">🏆 Achievements</button>
+                    <button class="cat-tab" data-cat="Academics">🎓 Academics</button>
+                </div>
+
+                <div class="items-grid" id="categorized-items-grid"></div>
+            </section>
+
+            <!-- TAB 4: RELATIONSHIP ENGINE MODULE -->
+            <section id="tab-relationships" class="tab-page">
+                <div class="module-header">
+                    <h2>Module 3: AI Relationship Engine</h2>
+                    <p>Gemini AI maps multi-dimensional connections: <code>Certification → Skill → Project → Internship → Career Path</code></p>
+                </div>
+
+                <div class="relationship-container">
+                    <div class="graph-visual-wrapper">
+                        <h3>Interactive Connection Canvas</h3>
+                        <p class="hint">Click on any node to reveal connected knowledge path</p>
+                        <div class="graph-canvas" id="graph-canvas"></div>
+                    </div>
+
+                    <div class="relationship-details card">
+                        <h3 id="selected-node-title">Select a Node</h3>
+                        <p id="selected-node-desc">Click any entity above to inspect its AI relationships across your portfolio.</p>
+                        <div id="selected-node-connections" class="connections-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: DIGITAL JOURNEY TIMELINE MODULE -->
+            <section id="tab-timeline" class="tab-page">
+                <div class="module-header">
+                    <h2>Module 4: Digital Journey Timeline</h2>
+                    <p>Chronological visualization of personal growth, academic milestones, and career progression.</p>
+                </div>
+
+                <div class="timeline-controls">
+                    <button class="year-filter active" data-year="all">All Years</button>
+                    <button class="year-filter" data-year="2023">2023</button>
+                    <button class="year-filter" data-year="2024">2024</button>
+                    <button class="year-filter" data-year="2025">2025</button>
+                    <button class="year-filter" data-year="2026">2026</button>
+                </div>
+
+                <div class="timeline-vertical" id="timeline-container"></div>
+            </section>
+
+            <!-- TAB 6: SMART RETRIEVAL SYSTEM MODULE -->
+            <section id="tab-retrieval" class="tab-page">
+                <div class="module-header">
+                    <h2>Module 5: Smart Retrieval System</h2>
+                    <p>Natural language search powered by Gemini AI across all your documents without searching folders.</p>
+                </div>
+
+                <div class="search-box-wrapper">
+                    <div class="search-input-group">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="smart-search-input" placeholder="Ask Gemini AI: 'Show my AI projects', 'Certificates', 'Latest resume'...">
+                        <button class="btn primary" id="search-btn">Search</button>
+                    </div>
+                    
+                    <div class="prompt-chips">
+                        <span class="chip-label">Try asking:</span>
+                        <button class="chip" onclick="setQuery('Show all my certificates')">📜 Show all my certificates</button>
+                        <button class="chip" onclick="setQuery('Show my AI projects')">🛠️ Show my AI projects</button>
+                        <button class="chip" onclick="setQuery('Show internship documents')">💼 Show internship documents</button>
+                        <button class="chip" onclick="setQuery('Show my latest resume')">📄 Show my latest resume</button>
+                    </div>
+                </div>
+
+                <div id="ai-answer-box" class="card ai-answer-card" hidden>
+                    <h4>🤖 Gemini AI Response:</h4>
+                    <p id="ai-answer-text"></p>
+                </div>
+
+                <div class="search-results-section">
+                    <h3 id="results-count">Results</h3>
+                    <div class="results-grid" id="search-results-grid"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Document Viewer Modal -->
+    <div class="modal-overlay" id="doc-modal" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-doc-title">Document Title</h3>
+                <button class="close-btn" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-badge" id="modal-doc-category">Category</div>
+                <div class="modal-meta" id="modal-doc-date">Date</div>
+                <div class="modal-content-box">
+                    <h4>Extracted Gemini AI Summary & Content:</h4>
+                    <p id="modal-doc-summary">Summary text...</p>
+                    <div class="skills-tags" id="modal-doc-tags"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gemini API Key Modal -->
+    <div class="modal-overlay" id="api-key-modal" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>🔑 Configure Free Google Gemini API Key</h3>
+                <button class="close-btn" onclick="closeApiKeyModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+                    Google Gemini API offers a <strong>100% Free Tier</strong>. You can get a free API key in 10 seconds from <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: #a5b4fc">Google AI Studio</a>.
+                </p>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label style="display: block; font-size: 12px; margin-bottom: 6px;">Gemini API Key:</label>
+                    <input type="password" id="gemini-key-input" placeholder="AIzaSy..." style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(0,0,0,0.4); color:white;">
+                </div>
+                <p style="font-size: 11px; color: #10b981;">
+                    ✓ Key is saved locally in your browser. (If empty, fallback offline AI simulation will be used).
+                </p>
+            </div>
+            <div class="modal-footer" style="display:flex; justify-content:space-between;">
+                <button class="btn secondary" onclick="removeApiKey()">Clear Key</button>
+                <button class="btn primary" onclick="saveApiKey()">Save API Key</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
